@@ -7,7 +7,7 @@ export async function buat(E, LAND){
  const {kf,kedip,talk,rng,lin,rad,kuas,kayu,garis}=E;
  const W=LAND?1920:1080, H=LAND?1080:1920;
  if(LAND){E.P.kam.aspect=16/9;E.P.kam.fov=2*Math.atan(620/2600)*180/Math.PI;E.P.kam.updateProjectionMatrix();}
- const S=LAND?0.52:0.66;                 // skala tokoh duduk
+ const S=LAND?0.52:0.52;                 // skala tokoh duduk
  const yMeja=LAND?690:1170;              // permukaan meja panjang
  const OUT='#24130f';
  const RIAN={rupa:{gaya:'cukur',kulit:'#b87f56'},baju:{jenis:'kaos',warna:'#3a6ea5'}};
@@ -178,26 +178,26 @@ export async function buat(E, LAND){
  }
  // barisan pembeli asing diam + perempuan bangku ujung + bangku kosong berpiring
  function barisan(x,fr,T,l,o={}){
-   const n=LAND?4:3, x0=LAND?300:190, dx=LAND?330:300;
-   const xUjung=LAND?1620:880;
+   const n=3, x0=LAND?520:210, dx=LAND?280:270;
+   const xUjung=LAND?1620:940;
    if(!o.kosong)for(let i=0;i<n;i++){
      const X=x0+i*dx, tokoh=o.dediUjang&&i>=n-2?(i===n-2?DEDI:UJANG):ASING[i%4];
      const menoleh=o.menoleh?{turn:-.55,gx:-.8}:{};
      duduk(x,X,tokoh,{gx:o.menoleh?-.8:0,gy:.3,fear:o.dediUjang&&i>=n-2?.1:.25,
        blink:o.menoleh?0:kedip(T%9,i*1.7+1),...menoleh},S*(o.jauh?.82:1),yMeja-(o.jauh?90:0));
-     E.piring(x,X+6,yMeja+34-(o.jauh?90:0),.62,true);
-     gelas(x,X+120,yMeja+40-(o.jauh?90:0),.8,.5,T);
+     E.piring(fr,X+6,yMeja+34-(o.jauh?90:0),.62,true);
+     gelas(fr,X+120,yMeja+40-(o.jauh?90:0),.8,.5,T);
    }
    if(o.perempuan!==false){
      const bangun=o.perempuanBerdiri?kf(T,[ [o.bangunT||0,0],[(o.bangunT||0)+2.2,1]]):0;
      duduk(x,xUjung,PEREMPUAN,{gx:o.perempuanGx??.55,gy:.12,fear:.05,blink:0,
        smile:0,...(l&&l.speaker==='PEREMPUAN'?bicara(l,T):{})},S,yMeja-bangun*300);
-     E.piring(x,xUjung+4,yMeja+36,.66,true);           // piringnya utuh
-     gelas(x,xUjung+128,yMeja+42,.85,1,T);              // gelas penuh mengepul
+     E.piring(fr,xUjung+4,yMeja+36,.66,true);           // piringnya utuh
+     gelas(fr,xUjung+128,yMeja+42,.85,1,T);              // gelas penuh mengepul
      // bangku kosong sebelahnya: piring penuh + gelas mengepul, tidak ada orang
-     const xKosong=xUjung-(LAND?300:270);
-     E.piring(x,xKosong,yMeja+38,.7,true);
-     gelas(x,xKosong+122,yMeja+44,.9,1,T);
+     const xKosong=xUjung-(LAND?290:220);
+     E.piring(fr,xKosong,yMeja+38,.7,true);
+     gelas(fr,xKosong+122,yMeja+44,.9,1,T);
    }
  }
  function bgWarung(mode='malam',judul){
@@ -273,14 +273,14 @@ export async function buat(E, LAND){
  // ctx: {l: baris VO aktif, fase: sub-shot, T}
  function gambarScene(sc,mid,fr,T,l,fase){
    const x=mid, f=fr;
-   const xRian=LAND?330:280, xSari=LAND?560:520;
+   const xRian=LAND?260:200, xSari=LAND?470:420;
    switch(sc){
     case 1: case 4: case 7: case 8: {
-      barisan(x,f,T,l,{dediUjang:sc===8,menoleh:sc===8&&fase>0});
-      if(sc!==8||fase===0)berdiri(x,xRian,RIAN,kepalaUntuk('RIAN',l,T,sc===1?.55:.8,.7),S*1.14);
-      else berdiri(x,xRian,RIAN,{gx:.85,gy:-.1,fear:1.15,blink:0,...(l.speaker==='RIAN'?bicara(l,T):{})},S*1.2);
-      if(sc===4||sc===8)berdiri(x,xSari,SARI,kepalaUntuk('SARI',l,T,.75,.6),S*1.08);
       mejaPanjang(f);
+      barisan(x,f,T,l,{dediUjang:sc===8,menoleh:sc===8&&fase>0});
+      if(sc!==8||fase===0)berdiri(f,xRian,RIAN,kepalaUntuk('RIAN',l,T,sc===1?.55:.8,.7),S*1.14);
+      else berdiri(f,xRian,RIAN,{gx:.85,gy:-.1,fear:1.15,blink:0,...(l.speaker==='RIAN'?bicara(l,T):{})},S*1.2);
+      if(sc===4||sc===8)berdiri(f,xSari,SARI,kepalaUntuk('SARI',l,T,.75,.6),S*1.08);
       if(sc===8&&fase>0){ // piring jatuh
         E.piring(f,xRian+170,H-(LAND?210:330),.8,false);
         f.strokeStyle='rgba(255,240,210,.7)';f.lineWidth=6;
@@ -289,7 +289,7 @@ export async function buat(E, LAND){
       }
       break;}
     case 2: { // jalan kampung, antrean wajah asing ke warung terang
-      for(let i=0;i<(LAND?6:4);i++){const X=W*(.3+i*.085),Y=(LAND?900:1560)-i*8;
+      for(let i=0;i<(LAND?6:4);i++){const X=W*(.24+i*.105),Y=(LAND?900:1560)-i*8;
         berdiri(x,X,ASING[i%4],{gx:0,gy:.25,fear:.2,blink:kedip(T%9,i*1.3)},S*(1.05-i*.05),Y);}
       // warung terang di ujung jalan
       const wx=LAND?1420:640,wy=LAND?560:980;
@@ -342,24 +342,23 @@ export async function buat(E, LAND){
       gelas(f,LAND?980:560,yMeja+160,.8,0,T,'#1c1008');
       break;}
     case 12: { // pintu warung malam, Bu Imas datang, perempuan berdiri
-      barisan(x,f,T,l,{perempuanBerdiri:l.speaker==='PEREMPUAN'||fase>1,bangunT:l.start});
-      berdiri(x,LAND?300:250,IMAS,kepalaUntuk('BU IMAS',l,T,.7,.7),S*1.12);
-      berdiri(x,LAND?620:520,DARMA,kepalaUntuk('PAK DARMA',l,T,.8,-.6),S*1.14);
       mejaPanjang(f);
+      barisan(x,f,T,l,{perempuanBerdiri:l.speaker==='PEREMPUAN'||fase>1,bangunT:l.start});
+      berdiri(f,LAND?270:210,IMAS,kepalaUntuk('BU IMAS',l,T,.7,.7),S*1.12);
+      berdiri(f,LAND?500:450,DARMA,kepalaUntuk('PAK DARMA',l,T,.8,-.6),S*1.14);
       break;}
     case 14: { // warung kosong senja
-      barisan(x,f,T,l,{kosong:true,perempuan:false});
-      berdiri(x,LAND?620:360,DARMA,kepalaUntuk('PAK DARMA',l,T,.35,.4),S*1.12);
-      berdiri(x,LAND?920:600,IMAS,kepalaUntuk('BU IMAS',l,T,.4,-.3),S*1.1);
-      berdiri(x,LAND?1280:850,RIAN,kepalaUntuk('RIAN',l,T,.3,-.5),S*1.12);
       mejaPanjang(f);
+      berdiri(f,LAND?620:300,DARMA,kepalaUntuk('PAK DARMA',l,T,.35,.4),S*1.12);
+      berdiri(f,LAND?960:560,IMAS,kepalaUntuk('BU IMAS',l,T,.4,-.3),S*1.1);
+      berdiri(f,LAND?1300:820,RIAN,kepalaUntuk('RIAN',l,T,.3,-.5),S*1.12);
       break;}
     case 15: { // warung kecil Rian, twist akhir
-      barisan(x,f,T,l,{kosong:fase===0,perempuan:fase>0});
-      berdiri(x,xRian,RIAN,kepalaUntuk('RIAN',l,T,fase>0?1.1:.4,.75),S*1.14);
       mejaPanjang(f);
+      barisan(x,f,T,l,{kosong:fase===0,perempuan:fase>0});
+      berdiri(f,xRian,RIAN,kepalaUntuk('RIAN',l,T,fase>0?1.1:.4,.75),S*1.14);
       if(fase>=2){ // sesajen + foto ibu di bawah meja kasir
-        sesajen(f,LAND?760:470,H-(LAND?300:470),LAND?.8:.9,0,T,IMAS.rupa);
+        sesajen(f,LAND?760:600,H-(LAND?230:330),LAND?.8:.85,0,T,IMAS.rupa);
       }
       break;}
    }

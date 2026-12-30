@@ -355,9 +355,9 @@ export async function buat(E, LAND){
       break;}
     case 15: { // warung kecil Rian, twist akhir
       mejaPanjang(f);
-      barisan(x,f,T,l,{kosong:fase===0,perempuan:fase>0});
-      berdiri(f,xRian,RIAN,kepalaUntuk('RIAN',l,T,fase>0?1.1:.4,.75),S*1.14);
-      if(fase>=2){ // sesajen + foto ibu di bawah meja kasir
+      barisan(x,f,T,l,{kosong:T<348,perempuan:T>=348});
+      berdiri(f,xRian,RIAN,kepalaUntuk('RIAN',l,T,T>=348?1.1:.4,.75),S*1.14);
+      if(T>=359){ // sesajen + foto ibu di bawah meja kasir
         sesajen(f,LAND?760:600,H-(LAND?230:330),LAND?.8:.85,0,T,IMAS.rupa);
       }
       break;}

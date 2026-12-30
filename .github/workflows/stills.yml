@@ -1,0 +1,29 @@
+name: stills
+on: workflow_dispatch
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [long, short]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          git clone https://github.com/aldisansss/creative-aldi-horror-animation kit
+          cd kit && git checkout 7975a487b02e25b378cbfd490013b14d2de7367b
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r kit/skills/creative-aldi-horror-animation/requirements.txt
+          python -m playwright install --with-deps chromium
+      - run: |
+          python3 setup_proyek.py ${{ matrix.format }}
+          python3 kit/skills/creative-aldi-horror-animation/scripts/horor.py still proyek 3,10,40,90,130,175,205,230,280,300,340,363
+          ls -la proyek/cek/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills-${{ matrix.format }}
+          path: proyek/cek/
+          retention-days: 3

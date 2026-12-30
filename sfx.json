@@ -1,0 +1,178 @@
+[
+ {
+  "bunyi": "dengung",
+  "t": 0,
+  "sampai": 102.66,
+  "keras": 0.07,
+  "nada": 49
+ },
+ {
+  "bunyi": "jangkrik",
+  "t": 0,
+  "sampai": 58.53,
+  "keras": 0.012
+ },
+ {
+  "bunyi": "getar_piring",
+  "t": 2.32,
+  "d": 6,
+  "keras": 0.16,
+  "jumlah": 8
+ },
+ {
+  "bunyi": "getar_piring",
+  "t": 36.27,
+  "d": 14,
+  "keras": 0.18,
+  "jumlah": 14
+ },
+ {
+  "bunyi": "getar_piring",
+  "t": 80.25,
+  "d": 10,
+  "keras": 0.14,
+  "jumlah": 10
+ },
+ {
+  "bunyi": "hening",
+  "t": 92.25,
+  "sampai": 103.06
+ },
+ {
+  "bunyi": "angin",
+  "t": 103.26,
+  "sampai": 125.54,
+  "keras": 0.06
+ },
+ {
+  "bunyi": "ketuk",
+  "t": 111.26,
+  "jumlah": 2,
+  "keras": 0.22,
+  "pan": 0.3
+ },
+ {
+  "bunyi": "tawa",
+  "t": 118.26,
+  "d": 2.6,
+  "keras": 0.2,
+  "gema": 0.7,
+  "pan": 0.35
+ },
+ {
+  "bunyi": "dengung",
+  "t": 149.26,
+  "sampai": 217.17,
+  "keras": 0.07,
+  "nada": 46
+ },
+ {
+  "bunyi": "getar_piring",
+  "t": 150.26,
+  "d": 8,
+  "keras": 0.15,
+  "jumlah": 9
+ },
+ {
+  "bunyi": "naik",
+  "t": 183.26,
+  "d": 2.2,
+  "keras": 0.12
+ },
+ {
+  "bunyi": "hantam",
+  "t": 185.45999999999998,
+  "keras": 0.5,
+  "nada": 42
+ },
+ {
+  "bunyi": "hening",
+  "t": 185.66,
+  "sampai": 198.73000000000002
+ },
+ {
+  "bunyi": "hening",
+  "t": 207.03,
+  "sampai": 217.47
+ },
+ {
+  "bunyi": "angin",
+  "t": 217.77,
+  "sampai": 246.01,
+  "keras": 0.055
+ },
+ {
+  "bunyi": "derit",
+  "t": 220.77,
+  "d": 1.6,
+  "keras": 0.24
+ },
+ {
+  "bunyi": "jam",
+  "t": 246.61,
+  "sampai": 266.42,
+  "keras": 0.04
+ },
+ {
+  "bunyi": "dengung",
+  "t": 267.02,
+  "sampai": 304.78,
+  "keras": 0.08,
+  "nada": 44
+ },
+ {
+  "bunyi": "hening",
+  "t": 284.15000000000003,
+  "sampai": 290.12
+ },
+ {
+  "bunyi": "naik",
+  "t": 292.42,
+  "d": 1.8,
+  "keras": 0.13
+ },
+ {
+  "bunyi": "hantam",
+  "t": 294.32,
+  "keras": 0.52,
+  "nada": 40
+ },
+ {
+  "bunyi": "getar_piring",
+  "t": 294.42,
+  "d": 3,
+  "keras": 0.3,
+  "jumlah": 10
+ },
+ {
+  "bunyi": "jangkrik",
+  "t": 305.38,
+  "sampai": 328.81,
+  "keras": 0.012
+ },
+ {
+  "bunyi": "angin",
+  "t": 329.41,
+  "sampai": 370,
+  "keras": 0.05
+ },
+ {
+  "bunyi": "hening",
+  "t": 346.41,
+  "sampai": 354.75
+ },
+ {
+  "bunyi": "bisik",
+  "t": 360.73,
+  "d": 3,
+  "keras": 0.16,
+  "gema": 0.6
+ },
+ {
+  "bunyi": "ketuk",
+  "t": 369.2,
+  "jumlah": 1,
+  "keras": 0.34,
+  "pan": 0.4
+ }
+]

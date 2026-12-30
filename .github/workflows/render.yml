@@ -1,0 +1,72 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "long (1920x1080) atau short (1080x1920)"
+        required: true
+        default: "long"
+        type: choice
+        options: [long, short]
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Ambil kit dari repo aslinya (pinned)
+        run: |
+          git clone https://github.com/aldisansss/creative-aldi-horror-animation kit
+          cd kit && git checkout 7975a487b02e25b378cbfd490013b14d2de7367b
+      - name: Pasang dependensi
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r kit/skills/creative-aldi-horror-animation/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Siapkan proyek episode
+        run: python3 setup_proyek.py ${{ inputs.format }}
+      - name: Render chunk
+        run: python3 render_chunk.py ${{ matrix.idx }} 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ inputs.format }}-${{ matrix.idx }}
+          path: seg-*.mp4
+          retention-days: 3
+  final:
+    needs: chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: seg-${{ inputs.format }}-*, path: segs, merge-multiple: true}
+      - name: Ambil kit + campur audio + rakit MP4
+        run: |
+          git clone https://github.com/aldisansss/creative-aldi-horror-animation kit
+          cd kit && git checkout 7975a487b02e25b378cbfd490013b14d2de7367b && cd ..
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r kit/skills/creative-aldi-horror-animation/requirements.txt
+          python3 setup_proyek.py ${{ inputs.format }}
+          ls segs | wc -l; ls segs
+          python3 - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "kit/skills/creative-aldi-horror-animation/scripts")
+          import audio
+          Path("proyek/cache").mkdir(exist_ok=True)
+          audio.campur(Path("proyek").resolve(), Path("mix.wav").resolve())
+          PY
+          for i in $(seq -w 0 19); do echo "file 'segs/seg-$i.mp4'"; done > concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i concat.txt -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -map_metadata -1 -movflags +faststart warung-tidak-pernah-sepi-${{ inputs.format }}-final.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate -of default=noprint_wrappers=1 warung-tidak-pernah-sepi-${{ inputs.format }}-final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: warung-${{ inputs.format }}-final
+          path: warung-tidak-pernah-sepi-${{ inputs.format }}-final.mp4
+          retention-days: 7
